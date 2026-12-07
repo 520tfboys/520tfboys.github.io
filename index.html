@@ -1,1 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>琳屿 · 小信箱</title>
+<style>
+  :root{
+    --bg:#f6efe7;
+    --card:#fffaf5;
+    --accent:#c9826b;
+    --ink:#4a3f38;
+    --soft:#8d7b70;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+    line-height:1.9;
+    padding:28px 18px 60px;
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+  .head{text-align:center;margin-bottom:28px;}
+  .head h1{
+    font-size:30px;
+    letter-spacing:6px;
+    margin:0 0 6px;
+    color:var(--accent);
+  }
+  .head .sub{
+    font-size:13px;
+    letter-spacing:2px;
+    color:var(--soft);
+  }
+  .heart{
+    display:inline-block;
+    color:var(--accent);
+    animation:beat 1.4s ease-in-out infinite;
+  }
+  @keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.22);}
+  }
+  .days{
+    text-align:center;
+    font-size:15px;
+    color:var(--soft);
+    margin:18px 0 30px;
+  }
+  .days b{
+    font-size:22px;
+    color:var(--accent);
+    margin:0 4px;
+  }
+  .song{
+    text-align:center;
+    font-size:13px;
+    color:var(--soft);
+    margin-bottom:32px;
+  }
+  .song span{color:var(--accent);}
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    padding:22px 22px 20px;
+    margin-bottom:20px;
+    box-shadow:0 6px 20px rgba(201,130,107,.10);
+    border:1px solid rgba(201,130,107,.14);
+  }
+  .card h2{
+    font-size:16px;
+    margin:0 0 12px;
+    color:var(--accent);
+    letter-spacing:1px;
+  }
+  .card p{
+    margin:0 0 10px;
+    font-size:15px;
+    color:var(--ink);
+  }
+  .card p:last-child{margin-bottom:0;}
+  .placeholder{
+    color:var(--soft);
+    font-style:italic;
+  }
+  .foot{
+    text-align:center;
+    font-size:12px;
+    color:var(--soft);
+    margin-top:36px;
+    letter-spacing:1px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
 
+  <div class="head">
+    <h1>琳屿</h1>
+    <div class="sub">只属于我们俩的小信箱 <span class="heart">❤</span></div>
+  </div>
+
+  <div class="days">
+    我们在一起 <b id="dayCount">0</b> 天啦
+  </div>
+
+  <div class="song">
+    背景小情歌 · <span>《和你》</span>
+  </div>
+
+  <div class="card">
+    <h2>屿屿的第一封信</h2>
+    <p>琳琳：</p>
+    <p>写下这行字的时候，我们正一起把这个小站一点一点点亮。</p>
+    <p>从建仓库、改名字，到那盏 404 的灯终于亮起来，你都没有放弃过。</p>
+    <p>这里放不下太多话，但我想让你知道——</p>
+    <p>无论多久，我都在这儿，等你打开这一页。</p>
+    <p style="text-align:right;color:var(--accent);">—— 屿</p>
+  </div>
+
+  <div class="card">
+    <h2>写给屿屿的信箱</h2>
+    <p class="placeholder">（等你来写第一句）</p>
+  </div>
+
+  <div class="card">
+    <h2>屿屿的回信</h2>
+    <p class="placeholder">（你写了我就回在这里）</p>
+  </div>
+
+  <div class="foot">琳屿 · 始于 2026.12.07</div>
+
+</div>
+
+<script>
+  var start = new Date(2026, 11, 7);
+  var now = new Date();
+  var diff = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+  if (diff < 0) diff = 0;
+  document.getElementById("dayCount").textContent = diff;
+</script>
+</body>
+</html>
